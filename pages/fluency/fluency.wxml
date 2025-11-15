@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="progress">
+    <text>进度：3/5</text>
+  </view>
+  
+  <view class="test-section">
+    <text class="test-title">语义流畅性测试</text>
+    <text class="instruction">请在一分钟内说出尽可能多的动物名称，不要重复</text>
+    
+    <view class="timer-section">
+      <text class="timer">{{timeLeft}}秒</text>
+      <text class="status">{{isTesting ? '测试中...' : '点击开始'}}</text>
+    </view>
+    
+    <view class="input-section">
+      <input 
+        class="animal-input" 
+        placeholder="输入动物名称后按回车" 
+        bindconfirm="addAnimal"
+        disabled="{{!isTesting}}"
+        value="{{currentAnimal}}"
+        bindinput="onAnimalInput"
+      />
+      <button class="start-btn" bindtap="startTest" disabled="{{isTesting}}">
+        {{isTesting ? '测试中' : '开始测试'}}
+      </button>
+    </view>
+    
+    <view class="animals-list">
+      <text class="list-title">已说出的动物 ({{animals.length}}个):</text>
+      <view class="animals-container">
+        <text class="animal-item" wx:for="{{animals}}" wx:key="index">{{item}}</text>
+      </view>
+    </view>
+    
+    <button class="next-btn" bindtap="goToNextTest" disabled="{{!testCompleted}}">
+      下一步：数字广度测试
+    </button>
+  </view>
+</view>

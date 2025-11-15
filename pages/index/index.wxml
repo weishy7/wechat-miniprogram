@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="header">
+    <text class="title">10-20分钟快速认知筛查</text>
+  </view>
+  
+  <form bindsubmit="formSubmit">
+    <view class="form-section">
+      <text class="section-title">基本信息</text>
+      
+      <view class="input-group">
+        <text class="label">患者姓名</text>
+        <input name="name" class="input" placeholder="请输入患者姓名" />
+      </view>
+      
+      <view class="input-group">
+        <text class="label">性别</text>
+        <radio-group name="gender" class="radio-group" bindchange="onGenderChange">
+          <label class="radio-item {{gender === 'male' ? 'checked' : ''}}">
+            <radio value="male" checked="{{gender === 'male'}}" />男
+          </label>
+          <label class="radio-item {{gender === 'female' ? 'checked' : ''}}">
+            <radio value="female" checked="{{gender === 'female'}}" />女
+          </label>
+        </radio-group>
+      </view>
+      
+      <view class="input-group">
+        <text class="label">年龄</text>
+        <input name="age" type="number" class="input" placeholder="请输入年龄" />
+      </view>
+      
+      <view class="input-group">
+        <text class="label">检查日期</text>
+        <input name="date" type="date" class="input" value="{{defaultDate}}" />
+      </view>
+      
+      <view class="input-group">
+        <text class="label">临床诊断</text>
+        <input name="diagnosis" class="input" placeholder="请输入临床诊断" />
+      </view>
+    </view>
+    
+    <button form-type="submit" class="submit-btn">开始筛查</button>
+  </form>
+</view>

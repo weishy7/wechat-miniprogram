@@ -1,0 +1,168 @@
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding-top: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin: 30rpx 0 20rpx 0;
+  display: block;
+  color: #333;
+}
+
+.patient-info {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.info-grid text {
+  width: 50%;
+  margin-bottom: 15rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+.results-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.test-name {
+  flex: 2;
+  color: #333;
+  font-size: 28rpx;
+}
+
+.test-score {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  font-size: 28rpx;
+}
+
+.test-status {
+  flex: 1.5;
+  text-align: center;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.normal {
+  background: #e8f5e8;
+  color: #2e7d32;
+}
+
+.mild {
+  background: #fff3e0;
+  color: #ef6c00;
+}
+
+.severe {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.summary-section {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.risk-level {
+  padding: 30rpx;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.low {
+  background: #e8f5e8;
+  border: 2rpx solid #2e7d32;
+}
+
+.medium {
+  background: #fff3e0;
+  border: 2rpx solid #ef6c00;
+}
+
+.high {
+  background: #ffebee;
+  border: 2rpx solid #c62828;
+}
+
+.risk-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.risk-desc {
+  color: #666;
+  display: block;
+  font-size: 28rpx;
+}
+
+.recommendations {
+  background: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.recommendation-text {
+  color: #666;
+  line-height: 1.6;
+  font-size: 28rpx;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.action-btn {
+  flex: 1;
+  margin: 0 10rpx;
+  background: #4A90E2;
+  color: white;
+  padding: 20rpx;
+  font-size: 28rpx;
+  border-radius: 8rpx;
+}

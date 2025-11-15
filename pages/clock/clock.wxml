@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="progress">
+    <text>进度：2/5</text>
+  </view>
+  
+  <view class="test-section">
+    <text class="test-title">画钟测试</text>
+    <text class="instruction">请画一个完整的钟表，标出1-12所有数字，并画出10点15分的位置</text>
+    
+    <view class="canvas-container">
+      <canvas 
+        canvas-id="clockCanvas" 
+        class="drawing-canvas"
+        disable-scroll="true"
+        bindtouchstart="handleTouchStart"
+        bindtouchmove="handleTouchMove"
+        bindtouchend="handleTouchEnd"
+      ></canvas>
+    </view>
+    
+    <view class="tools">
+      <button class="tool-btn clear-btn" bindtap="clearCanvas">清空重画</button>
+      <button class="tool-btn next-btn" bindtap="saveDrawing">保存并继续</button>
+    </view>
+  </view>
+</view>

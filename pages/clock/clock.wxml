@@ -1,26 +1,33 @@
 <view class="container">
-  <view class="progress">
-    <text>进度：2/5</text>
+  <view class="header">
+    <text class="title">画钟测试</text>
+    <text class="subtitle">请画一个完整的钟表，显示时间11点10分</text>
   </view>
-  
-  <view class="test-section">
-    <text class="test-title">画钟测试</text>
-    <text class="instruction">请画一个完整的钟表，标出1-12所有数字，并画出10点15分的位置</text>
-    
-    <view class="canvas-container">
-      <canvas 
-        canvas-id="clockCanvas" 
-        class="drawing-canvas"
-        disable-scroll="true"
-        bindtouchstart="handleTouchStart"
-        bindtouchmove="handleTouchMove"
-        bindtouchend="handleTouchEnd"
-      ></canvas>
-    </view>
-    
-    <view class="tools">
-      <button class="tool-btn clear-btn" bindtap="clearCanvas">清空重画</button>
-      <button class="tool-btn next-btn" bindtap="saveDrawing">保存并继续</button>
+
+  <view class="canvas-container">
+    <canvas 
+      canvas-id="clockCanvas" 
+      class="clock-canvas"
+      disable-scroll="true"
+      bindtouchstart="handleTouchStart"
+      bindtouchmove="handleTouchMove"
+      bindtouchend="handleTouchEnd"
+    ></canvas>
+  </view>
+
+  <view class="controls">
+    <button class="control-btn" bindtap="redraw" wx:if="{{!isCompleted}}">重新绘制</button>
+    <button class="control-btn evaluate" bindtap="manualScore" wx:if="{{!isCompleted}}">完成绘制并评分</button>
+  </view>
+
+  <!-- 评分结果显示 -->
+  <view class="score-result" wx:if="{{isCompleted}}">
+    <text class="score-title">评分结果：{{score}}/4</text>
+    <view class="score-details">
+      <text class="score-item {{scoreDetails.circle ? 'scored' : ''}}">圆形轮廓：{{scoreDetails.circle}}分</text>
+      <text class="score-item {{scoreDetails.numbers ? 'scored' : ''}}">数字数量：{{scoreDetails.numbers}}分</text>
+      <text class="score-item {{scoreDetails.order ? 'scored' : ''}}">数字顺序：{{scoreDetails.order}}分</text>
+      <text class="score-item {{scoreDetails.hands ? 'scored' : ''}}">指针正确：{{scoreDetails.hands}}分</text>
     </view>
   </view>
 </view>

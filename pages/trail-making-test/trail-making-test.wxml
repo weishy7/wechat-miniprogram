@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="header">
+    <text class="title">连线测试</text>
+    <text class="subtitle">按顺序连接数字{{testType === 'B' ? '和字母' : ''}}</text>
+  </view>
+
+  <view class="test-selection">
+    <button class="test-btn {{testType === 'A' ? 'active' : ''}}" 
+            data-type="A" bindtap="switchTestType">A部分(数字)</button>
+    <button class="test-btn {{testType === 'B' ? 'active' : ''}}" 
+            data-type="B" bindtap="switchTestType">B部分(数字+字母)</button>
+  </view>
+
+  <view class="instructions">
+    <text class="instruction-text">
+      指导语："请您从这个1开始，按顺序连接数字{{testType === 'B' ? '和字母，从1连到A，再连到2，再连到B' : ''}}，以此类推，直到终点。请尽快且不要抬笔。"
+    </text>
+  </view>
+
+  <view class="status-bar">
+    <view class="status-item">
+      <text class="status-label">时间</text>
+      <text class="status-value">{{timeElapsed}}秒</text>
+    </view>
+    <view class="status-item">
+      <text class="status-label">错误</text>
+      <text class="status-value">{{errorCount}}次</text>
+    </view>
+    <view class="status-item">
+      <text class="status-label">当前目标</text>
+      <text class="status-value">{{getExpectedTarget().value}}</text>
+    </view>
+  </view>
+
+  <view class="canvas-container">
+    <canvas 
+      canvas-id="tmtCanvas" 
+      class="tmt-canvas"
+      disable-scroll="true"
+      bindtouchstart="onCanvasTap"
+    ></canvas>
+  </view>
+
+  <view class="controls">
+    <button class="btn start-btn" bindtap="startTest" wx:if="{{!isTesting && !isCompleted}}">
+      开始测试
+    </button>
+    <button class="btn reset-btn" bindtap="switchTestType" wx:if="{{!isTesting && !isCompleted}}">
+      重新选择
+    </button>
+  </view>
+
+  <view class="completion-message" wx:if="{{isCompleted}}">
+    <text class="completion-text">测试完成！</text>
+    <text class="completion-details">
+      用时: {{timeElapsed}}秒, 错误: {{errorCount}}次
+    </text>
+  </view>
+</view>

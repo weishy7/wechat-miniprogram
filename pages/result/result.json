@@ -1,4 +1,6 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "筛查结果"
+  "navigationBarTitleText": "筛查结果",
+  "navigationBarBackgroundColor": "#4A90E2",
+  "navigationBarTextStyle": "white"
 }

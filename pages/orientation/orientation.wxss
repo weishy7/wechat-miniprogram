@@ -61,6 +61,17 @@
   color: #666;
   font-size: 32rpx;
   display: block;
+  margin-bottom: 15rpx;
+}
+
+.answered-count {
+  font-size: 28rpx;
+  color: #4A90E2;
+  font-weight: bold;
+  background: rgba(74, 144, 226, 0.1);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  display: inline-block;
 }
 
 .questions-container {
@@ -73,11 +84,6 @@
   background: #fafafa;
   border-radius: 16rpx;
   border: 2rpx solid #e8e8e8;
-  transition: all 0.3s ease;
-}
-
-.question-item:last-child {
-  margin-bottom: 0;
 }
 
 .question-header {
@@ -95,10 +101,18 @@
 
 .question-score {
   font-size: 28rpx;
-  color: #666;
   padding: 8rpx 20rpx;
-  background: rgba(74, 144, 226, 0.1);
   border-radius: 20rpx;
+}
+
+.question-score.answered {
+  color: #28a745;
+  background: rgba(40, 167, 69, 0.1);
+}
+
+.question-score.unanswered {
+  color: #6c757d;
+  background: rgba(108, 117, 125, 0.1);
 }
 
 .question-text {
@@ -134,6 +148,7 @@
 
 .action-buttons {
   margin-top: 40rpx;
+  text-align: center;
 }
 
 .next-btn {
@@ -147,13 +162,19 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 4rpx 15rpx rgba(74, 144, 226, 0.3);
   transition: all 0.3s ease;
 }
 
-.next-btn:active {
-  background: #3a80d2;
-  transform: translateY(2rpx);
+.next-btn[disabled] {
+  background: #cccccc;
+  color: #666666;
+}
+
+.submit-tip {
+  font-size: 28rpx;
+  color: #ff6b6b;
+  margin-top: 20rpx;
+  display: block;
 }
 
 .btn-text {
@@ -163,6 +184,100 @@
 .btn-arrow {
   font-size: 40rpx;
   font-weight: bold;
+}
+
+/* 评分结果界面样式 */
+.score-section {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.score-header {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.result-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30rpx;
+  font-size: 60rpx;
+  font-weight: bold;
+}
+
+.result-icon.good {
+  background: #d4edda;
+  color: #28a745;
+  border: 4rpx solid #28a745;
+}
+
+.result-icon.poor {
+  background: #fff3cd;
+  color: #e0a800;
+  border: 4rpx solid #e0a800;
+}
+
+.score-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.score-total {
+  font-size: 36rpx;
+  color: #4A90E2;
+  font-weight: bold;
+  background: rgba(74, 144, 226, 0.1);
+  padding: 15rpx 40rpx;
+  border-radius: 30rpx;
+  display: inline-block;
+}
+
+.completion-message {
+  text-align: center;
+  margin-bottom: 60rpx;
+  padding: 0 20rpx;
+}
+
+.message-text {
+  font-size: 32rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.message-subtext {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+}
+
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.continue-btn {
+  background: #4A90E2;
+  color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 /* 响应式设计 */

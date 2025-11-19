@@ -7,34 +7,66 @@
   </view>
   
   <view class="test-section">
-    <view class="test-header">
-      <text class="test-title">定向力筛查</text>
-      <text class="test-instruction">请回答以下问题：</text>
-    </view>
-    
-    <view class="questions-container">
-      <view class="question-item" wx:for="{{questions}}" wx:key="index">
-        <view class="question-header">
-          <text class="question-number">问题 {{index + 1}}</text>
-          <text class="question-score">{{item.answer ? '✓ 已回答' : '○ 待回答'}}</text>
+    <!-- 测试界面 -->
+    <view wx:if="{{!showScoreResult}}">
+      <view class="test-header">
+        <text class="test-title">定向力筛查</text>
+        <text class="test-instruction">请回答以下问题：</text>
+        <text class="answered-count">已回答 {{answeredCount}}/{{questions.length}}</text>
+      </view>
+      
+      <view class="questions-container">
+        <view class="question-item" wx:for="{{questions}}" wx:key="index">
+          <view class="question-header">
+            <text class="question-number">问题 {{index + 1}}</text>
+            <text class="question-score {{item.answer ? 'answered' : 'unanswered'}}">
+              {{item.answer ? '✓ 已回答' : '○ 待回答'}}
+            </text>
+          </view>
+          <text class="question-text">{{item.question}}</text>
+          <input 
+            class="answer-input" 
+            placeholder="请在此输入答案..." 
+            data-index="{{index}}"
+            bindinput="onAnswerInput"
+            value="{{item.answer}}"
+            placeholder-class="placeholder-style"
+          />
         </view>
-        <text class="question-text">{{item.question}}</text>
-        <input 
-          class="answer-input" 
-          placeholder="请在此输入答案..." 
-          data-index="{{index}}"
-          bindinput="onAnswerInput"
-          value="{{item.answer}}"
-          placeholder-class="placeholder-style"
-        />
+      </view>
+      
+      <view class="action-buttons">
+        <button class="next-btn" bindtap="goToNextTest" disabled="{{answeredCount < questions.length}}">
+          <text class="btn-text">提交答案</text>
+          <text class="btn-arrow">→</text>
+        </button>
+        <text class="submit-tip" wx:if="{{answeredCount < questions.length}}">
+          请完成所有{{questions.length}}个问题
+        </text>
       </view>
     </view>
     
-    <view class="action-buttons">
-      <button class="next-btn" bindtap="goToNextTest">
-        <text class="btn-text">下一步：画钟测试</text>
-        <text class="btn-arrow">→</text>
-      </button>
+    <!-- 评分结果界面 -->
+    <view class="score-section" wx:if="{{showScoreResult}}">
+      <view class="score-header">
+        <view class="result-icon {{totalScore >= 3 ? 'good' : 'poor'}}">
+          <text class="icon">{{totalScore >= 3 ? '✓' : '!'}}</text>
+        </view>
+        <text class="score-title">定向力测试完成</text>
+        <text class="score-total">得分: {{totalScore}}/{{questions.length}}</text>
+      </view>
+      
+      <view class="completion-message">
+        <text class="message-text">您已完成定向力筛查部分</text>
+        <text class="message-subtext">点击下方按钮继续下一项测试</text>
+      </view>
+      
+      <view class="result-actions">
+        <button class="continue-btn" bindtap="confirmAndContinue">
+          <text class="btn-text">继续测试</text>
+          <text class="btn-arrow">→</text>
+        </button>
+      </view>
     </view>
   </view>
 </view>

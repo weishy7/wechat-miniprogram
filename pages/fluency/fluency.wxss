@@ -1,114 +1,349 @@
 .container {
-  padding: 20rpx;
+  padding: 30rpx;
   min-height: 100vh;
   background: #f5f5f5;
 }
 
-.progress {
-  text-align: center;
+.progress-bar {
+  margin-bottom: 40rpx;
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.progress-text {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
   margin-bottom: 20rpx;
-  color: #666;
-  font-size: 28rpx;
+  text-align: center;
+}
+
+.progress-bg {
+  height: 16rpx;
+  background: #e0e0e0;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4A90E2;
+  border-radius: 8rpx;
+  transition: width 0.3s ease;
 }
 
 .test-section {
   background: white;
-  border-radius: 16rpx;
-  padding: 30rpx;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 开始界面样式 */
+.start-section {
+  text-align: center;
+}
+
+.test-header {
+  text-align: center;
+  margin-bottom: 50rpx;
+  padding-bottom: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
 }
 
 .test-title {
-  font-size: 36rpx;
+  font-size: 40rpx;
   font-weight: bold;
+  color: #333;
   display: block;
   margin-bottom: 20rpx;
-  text-align: center;
 }
 
-.instruction {
+.test-instruction {
   color: #666;
-  font-size: 28rpx;
-  margin-bottom: 30rpx;
+  font-size: 32rpx;
   display: block;
-  text-align: center;
+  margin-bottom: 15rpx;
 }
 
-.timer-section {
-  text-align: center;
-  margin: 40rpx 0;
+.rules {
+  text-align: left;
+  margin-bottom: 60rpx;
+  padding: 40rpx;
+  background: #f8f9fa;
+  border-radius: 16rpx;
 }
 
-.timer {
-  font-size: 48rpx;
+.rules-title {
+  font-size: 32rpx;
   font-weight: bold;
-  color: #4A90E2;
+  color: #333;
   display: block;
+  margin-bottom: 20rpx;
 }
 
-.status {
-  color: #666;
+.rule-item {
   font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 15rpx;
+  line-height: 1.6;
+}
+
+.rule-tip {
+  font-size: 26rpx;
+  color: #ff6b6b;
+  display: block;
+  margin-top: 20rpx;
+  font-style: italic;
+  background: #fff5f5;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  border-left: 4rpx solid #ff6b6b;
+}
+
+.start-btn {
+  background: #4A90E2;
+  color: white;
+  border-radius: 12rpx;
+  padding: 35rpx;
+  font-size: 36rpx;
+  width: 100%;
+  font-weight: bold;
+}
+
+/* 测试中界面样式 */
+.timer-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.timer-text {
+  font-size: 32rpx;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+.animal-count {
+  font-size: 32rpx;
+  color: #4A90E2;
+  font-weight: bold;
 }
 
 .input-section {
   display: flex;
-  margin-bottom: 30rpx;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
 }
 
 .animal-input {
-  flex: 2;
-  border: 1rpx solid #ddd;
+  flex: 1;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+  height: 80rpx;
+}
+
+.add-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 0 40rpx;
+  font-size: 32rpx;
+  width: 160rpx;
+}
+
+.input-tip {
+  background: #e3f2fd;
   border-radius: 8rpx;
   padding: 20rpx;
-  margin-right: 20rpx;
+  margin-bottom: 30rpx;
+  border-left: 4rpx solid #2196F3;
 }
 
-.start-btn {
-  flex: 1;
-  background: #4A90E2;
-  color: white;
-}
-
-.start-btn[disabled] {
-  background: #ccc;
+.tip-text {
+  font-size: 26rpx;
+  color: #1976d2;
+  line-height: 1.5;
 }
 
 .animals-list {
   margin-bottom: 40rpx;
 }
 
-.list-title {
-  font-size: 28rpx;
-  color: #666;
-  margin-bottom: 20rpx;
-  display: block;
-}
-
-.animals-container {
-  min-height: 200rpx;
-  border: 1rpx solid #eee;
-  border-radius: 8rpx;
+.scroll-container {
+  max-height: 400rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 12rpx;
   padding: 20rpx;
 }
 
-.animal-item {
-  display: inline-block;
-  background: #f0f0f0;
-  padding: 10rpx 20rpx;
-  margin: 10rpx;
-  border-radius: 20rpx;
-  font-size: 26rpx;
+.animals-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20rpx;
 }
 
-.next-btn {
+.animal-tag {
+  display: inline-flex;
+  align-items: center;
+  background: #e3f2fd;
+  border-radius: 20rpx;
+  padding: 16rpx 24rpx;
+  margin: 10rpx;
+}
+
+.animal-text {
+  font-size: 28rpx;
+  color: #1976d2;
+  margin-right: 16rpx;
+}
+
+.delete-btn {
+  color: #ff5252;
+  font-size: 36rpx;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.finish-btn {
+  width: 100%;
+  background: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 28rpx;
+  font-size: 36rpx;
+}
+
+/* 结果界面样式 */
+.result-section {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.score-header {
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.result-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30rpx;
+  font-size: 60rpx;
+  font-weight: bold;
+  background: #d4edda;
+  color: #28a745;
+  border: 4rpx solid #28a745;
+}
+
+.score-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.score-total {
+  font-size: 36rpx;
+  color: #4A90E2;
+  font-weight: bold;
+  background: rgba(74, 144, 226, 0.1);
+  padding: 15rpx 40rpx;
+  border-radius: 30rpx;
+  display: inline-block;
+}
+
+.completion-message {
+  text-align: center;
+  margin-bottom: 40rpx;
+  padding: 0 20rpx;
+}
+
+.message-text {
+  font-size: 32rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+  font-weight: 500;
+}
+
+.message-subtext {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+}
+
+.animals-summary {
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.summary-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.animals-display {
+  flex-wrap: wrap;
+}
+
+.animal-result {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+.result-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+.continue-btn {
   background: #4A90E2;
   color: white;
-  width: 100%;
-  padding: 25rpx;
+  border-radius: 12rpx;
+  padding: 30rpx;
   font-size: 32rpx;
-  border-radius: 8rpx;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
-.next-btn[disabled] {
-  background: #ccc;
+.btn-text {
+  margin-right: 20rpx;
+}
+
+.btn-arrow {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.placeholder-style {
+  color: #999;
+  font-size: 32rpx;
 }

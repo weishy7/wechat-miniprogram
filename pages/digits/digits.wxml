@@ -1,107 +1,54 @@
 <view class="container">
-  <view class="progress-bar">
-    <text class="progress-text">进度：4/5</text>
-    <view class="progress-bg">
-      <view class="progress-fill" style="width: 80%"></view>
+  <view class="header">
+    <text class="title">数字广度测试</text>
+    <text class="subtitle">{{currentTestType === 'forward' ? '顺背测试 - 按原顺序输入' : '倒背测试 - 按相反顺序输入'}}</text>
+  </view>
+
+  <view class="progress">
+    <text class="progress-text">
+      {{currentTestType === 'forward' ? '顺背' : '倒背'}} 
+      {{currentSequence + 1}}/{{currentTestType === 'forward' ? forwardSequences.length : backwardSequences.length}}
+    </text>
+    <text class="attempt" wx:if="{{currentAttempt === 2}}">第二次尝试</text>
+    <view class="scores">
+      <text class="score">顺:{{forwardScore}}/6</text>
+      <text class="score">倒:{{backwardScore}}/4</text>
     </view>
   </view>
-  
-  <view class="test-section">
-    <view class="test-header">
-      <text class="test-title">数字广度测试</text>
-      <text class="test-subtitle" wx:if="{{currentPhase === 'forward'}}">顺背测试 - 请按相同顺序重复数字</text>
-      <text class="test-subtitle" wx:if="{{currentPhase === 'backward'}}">倒背测试 - 请按相反顺序重复数字</text>
+
+  <view class="sequence-display" wx:if="{{showSequence}}">
+    <text class="sequence-hint">请记住以下数字序列</text>
+    <view class="sequence-numbers">
+      <text class="sequence-number" wx:for="{{currentTestType === 'forward' ? forwardSequences[currentSequence] : backwardSequences[currentSequence]}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="input-section" wx:if="{{!showSequence && isPlaying}}">
+    <text class="input-hint">请输入数字序列</text>
+    
+    <view class="input-area {{isInputFocused ? 'focused' : ''}}">
+      <input 
+        class="number-input" 
+        type="text" 
+        placeholder="输入数字"
+        value="{{userInput}}"
+        bindinput="onInputChange"
+        bindfocus="onInputFocus"
+        bindblur="onInputBlur"
+        maxlength="{{currentTestType === 'forward' ? forwardSequences[currentSequence].length : backwardSequences[currentSequence].length}}"
+        disabled="{{isChecking}}"
+      />
     </view>
 
-    <!-- 开始界面 -->
-    <view class="start-section" wx:if="{{showStart}}">
-      <view class="start-content">
-        <text class="start-title">测试说明</text>
-        <view class="instructions">
-          <text class="instruction-item">• 先进行顺背测试：按相同顺序重复数字</text>
-          <text class="instruction-item">• 然后进行倒背测试：按相反顺序重复数字</text>
-          <text class="instruction-item">• 数字会显示3秒，请记住后输入</text>
-          <text class="instruction-item">• 顺背测试有2次尝试机会</text>
-        </view>
-        <button class="start-btn" bindtap="startTest">
-          <text class="btn-text">开始测试</text>
-        </button>
-      </view>
-    </view>
-
-    <!-- 数字显示界面 -->
-    <view class="display-section" wx:if="{{!showStart && !showInput && !showResult}}">
-      <view class="task-info">
-        <text class="task-type">{{currentPhase === 'forward' ? '顺背测试' : '倒背测试'}}</text>
-        <text class="task-instruction">{{currentTask.instruction}}</text>
-        <text class="attempt-info" wx:if="{{currentPhase === 'forward' && currentAttempt > 1}}">第2次尝试</text>
-      </view>
-      
-      <view class="digits-display-container">
-        <text class="digits-text">{{currentTask.digits.join('   ')}}</text>
-        <text class="countdown-text">{{countdown}}秒后输入</text>
-      </view>
-      
-      <view class="current-progress">
-        <text>当前序列: {{currentTaskIndex + 1}}/{{tasks.length}}</text>
-        <text>顺背得分: {{forwardScore}}/{{tasks.length}}</text>
-        <text>倒背得分: {{backwardScore}}/{{tasks.length}}</text>
-      </view>
-    </view>
-
-    <!-- 输入界面 -->
-    <view class="input-section" wx:if="{{showInput}}">
-      <view class="input-header">
-        <text class="input-title">请输入您记住的数字序列</text>
-        <text class="input-subtitle">{{currentPhase === 'forward' ? '请按相同顺序输入' : '请按相反顺序输入'}}</text>
-        <text class="attempt-info" wx:if="{{currentPhase === 'forward' && currentAttempt > 1}}">第2次尝试</text>
-      </view>
-      
-      <view class="input-container">
-        <input 
-          class="digits-input" 
-          type="text" 
-          placeholder="例如: 1 2 3 或 3 2 1" 
-          bindinput="onInputChange"
-          value="{{userInput}}"
-          placeholder-class="placeholder-style"
-          focus="{{showInput}}"
-        />
-        <text class="input-tip">提示：数字间用空格分隔</text>
-      </view>
-      
-      <button class="submit-btn" bindtap="submitAnswer" disabled="{{!userInput}}">
-        <text class="btn-text">提交答案</text>
+    <view class="input-controls">
+      <button class="control-btn clear" bindtap="clearInput" disabled="{{isChecking}}">清空</button>
+      <button class="control-btn submit" bindtap="onSubmit" disabled="{{isChecking}}">
+        {{isChecking ? '检查中...' : '提交'}}
       </button>
     </view>
+  </view>
 
-    <!-- 结果反馈界面 -->
-    <view class="result-section" wx:if="{{showResult}}">
-      <view class="result-icon {{isCorrect ? 'correct' : 'incorrect'}}">
-        <text class="icon-text">{{isCorrect ? '✓' : '✗'}}</text>
-      </view>
-      
-      <text class="result-title">{{isCorrect ? '回答正确！' : '回答错误'}}</text>
-      
-      <view class="answer-comparison">
-        <text class="comparison-item">您的答案：{{userInput}}</text>
-        <text class="comparison-item">正确答案：{{correctAnswerDisplay}}</text>
-        <text class="comparison-item" wx:if="{{!isCorrect && currentPhase === 'forward' && currentAttempt < 2}}">您还有1次尝试机会</text>
-        <text class="comparison-item" wx:if="{{!isCorrect && currentPhase === 'forward' && currentAttempt >= 2}}">已用完2次尝试机会</text>
-        <text class="comparison-item" wx:if="{{currentPhase === 'backward'}}">倒背测试完成</text>
-      </view>
-      
-      <view class="score-update" wx:if="{{isCorrect}}">
-        <text class="score-text">+1分</text>
-        <text class="score-type">{{currentPhase === 'forward' ? '顺背' : '倒背'}}得分</text>
-      </view>
-      
-      <view class="action-buttons">
-        <button class="next-btn" bindtap="handleNextAction">
-          <text class="btn-text">{{getNextButtonText()}}</text>
-          <text class="btn-arrow">→</text>
-        </button>
-      </view>
-    </view>
+  <view class="control-area" wx:if="{{!isPlaying}}">
+    <button class="btn start-btn" bindtap="startTest">开始测试</button>
   </view>
 </view>

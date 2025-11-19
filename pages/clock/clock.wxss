@@ -1,71 +1,102 @@
 .container {
-  padding: 20rpx;
-  min-height: 100vh;
-  background: #f5f5f5;
-}
-
-.progress {
-  text-align: center;
-  margin-bottom: 20rpx;
-  color: #666;
-  font-size: 28rpx;
-}
-
-.test-section {
-  background: white;
-  border-radius: 16rpx;
   padding: 30rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-.test-title {
-  font-size: 36rpx;
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.title {
+  display: block;
+  font-size: 48rpx;
   font-weight: bold;
-  display: block;
-  margin-bottom: 20rpx;
-  text-align: center;
+  color: white;
+  margin-bottom: 16rpx;
 }
 
-.instruction {
-  color: #666;
+.subtitle {
   font-size: 28rpx;
-  margin-bottom: 30rpx;
-  display: block;
-  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .canvas-container {
-  border: 2rpx solid #ddd;
-  border-radius: 8rpx;
-  margin: 30rpx 0;
-  background: #f9f9f9;
-  padding: 20rpx;
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.drawing-canvas {
-  width: 100%;
+.clock-canvas {
+  width: 600rpx;
   height: 500rpx;
   display: block;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  border: 2rpx solid #e0e0e0;
 }
 
-.tools {
+.controls {
   display: flex;
   justify-content: space-between;
   gap: 20rpx;
+  margin-bottom: 40rpx;
 }
 
-.tool-btn {
+.control-btn {
   flex: 1;
-  padding: 20rpx;
-  border-radius: 8rpx;
+  border-radius: 50rpx;
+  padding: 24rpx;
   font-size: 28rpx;
+  border: none;
 }
 
-.clear-btn {
-  background: #f0f0f0;
-  color: #333;
-}
-
-.next-btn {
-  background: #4A90E2;
+.control-btn.evaluate {
+  background: #4CAF50;
   color: white;
+}
+
+/* 评分结果样式 */
+.score-result {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.score-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20rpx;
+}
+
+.score-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15rpx;
+}
+
+.score-item {
+  padding: 15rpx;
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #666;
+  text-align: center;
+}
+
+.score-item.scored {
+  background: #e8f5e8;
+  color: #2e7d32;
+  font-weight: bold;
 }

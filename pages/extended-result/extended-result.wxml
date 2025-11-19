@@ -1,0 +1,101 @@
+<view class="container">
+  <view class="header">
+    <text class="title">认知功能评估结果</text>
+    <text class="subtitle">{{extendedResults.length > 0 ? '完整评估完成' : '基础测试完成'}}</text>
+  </view>
+
+  <view class="patient-info">
+    <text class="section-title">患者信息</text>
+    <view class="info-grid">
+      <text>姓名：{{patientInfo.name || '未填写'}}</text>
+      <text>年龄：{{patientInfo.age || '未填写'}}岁</text>
+      <text>性别：{{patientInfo.gender === 'male' ? '男' : patientInfo.gender === 'female' ? '女' : '未填写'}}</text>
+      <text>文化程度：{{patientInfo.education || '未填写'}}</text>
+    </view>
+  </view>
+
+  <view class="total-score-section">
+    <view class="score-card">
+      <text class="score-label">综合得分</text>
+      <text class="score-value">{{totalScore}}</text>
+      <text class="score-max">/ 50</text>
+    </view>
+    
+    <view class="risk-indicator {{riskLevel}}">
+      <text class="risk-title">{{riskTitle}}</text>
+      <text class="risk-desc">{{riskDescription}}</text>
+    </view>
+  </view>
+
+  <view class="results-section">
+    <view class="section-header">
+      <text class="section-title">测试详情</text>
+      <text class="toggle-btn" bindtap="toggleDetails" wx:if="{{extendedResults.length > 0}}">
+        {{showDetails ? '收起' : '展开'}}
+      </text>
+    </view>
+
+    <view class="test-category">
+      <text class="category-title">基础认知测试</text>
+      <view class="result-list">
+        <view class="result-item" wx:for="{{baseResults}}" wx:key="name">
+          <text class="test-name">{{item.name}}</text>
+          <text class="test-score">{{item.score}}{{item.total ? '/' + item.total : ''}}</text>
+          <text class="test-status {{item.status}}">{{getStatusText(item.status)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="test-category" wx:if="{{extendedResults.length > 0}}">
+      <text class="category-title">扩展功能测试</text>
+      <view class="result-list">
+        <view class="result-item" wx:for="{{extendedResults}}" wx:key="name">
+          <text class="test-name">{{item.name}}</text>
+          <text class="test-score">{{item.score}}{{item.total ? '/' + item.total : ''}}</text>
+          <text class="test-status {{item.status}}">{{getStatusText(item.status)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="details-panel" wx:if="{{showDetails && extendedResults.length > 0}}">
+      <text class="details-title">详细数据</text>
+      <view class="details-content">
+        <view wx:for="{{extendedResults}}" wx:key="name" class="detail-item">
+          <text class="detail-name">{{item.name}}:</text>
+          <text class="detail-value">{{item.details}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 扩展测试入口 -->
+  <view class="extended-test-section" wx:if="{{showExtendedTests}}">
+    <text class="section-title">更多认知功能测试</text>
+    <view class="extended-info">
+      <text class="extended-desc">时间充裕？继续进行扩展测试以获取更全面的认知评估：</text>
+      <view class="extended-tests-list">
+        <view class="extended-test-item">
+          <text class="extended-test-name">执行功能测试</text>
+          <text class="extended-test-desc">评估认知灵活性和问题解决能力</text>
+          <button class="extended-test-btn" bindtap="startExecutiveTest">开始测试</button>
+        </view>
+        <view class="extended-test-item">
+          <text class="extended-test-name">记忆力测试</text>
+          <text class="extended-test-desc">评估短期记忆和工作记忆能力</text>
+          <button class="extended-test-btn" bindtap="startMemoryTest">开始测试</button>
+        </view>
+        <view class="extended-test-item">
+          <text class="extended-test-name">注意力测试</text>
+          <text class="extended-test-desc">评估注意力和反应速度</text>
+          <button class="extended-test-btn" bindtap="startAttentionTest">开始测试</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="action-btn secondary" bindtap="saveReport">保存报告</button>
+    <button class="action-btn" bindtap="restartTest">重新测试</button>
+    <button class="action-btn primary" bindtap="backToHome">返回首页</button>
+  </view>
+</view>

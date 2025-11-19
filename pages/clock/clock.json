@@ -1,4 +1,6 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "画钟测试"
+  "navigationBarTitleText": "画钟测试",
+  "navigationBarBackgroundColor": "#4A90E2",
+  "navigationBarTextStyle": "white"
 }

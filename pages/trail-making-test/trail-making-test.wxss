@@ -1,0 +1,152 @@
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.test-selection {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.test-btn {
+  flex: 1;
+  background: #e0e0e0;
+  color: #666;
+  border: none;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.test-btn.active {
+  background: #4A90E2;
+  color: white;
+}
+
+.instructions {
+  background: white;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.instruction-text {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+}
+
+.status-item {
+  text-align: center;
+}
+
+.status-label {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.status-value {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.canvas-container {
+  background: white;
+  border-radius: 15rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.tmt-canvas {
+  width: 600rpx;
+  height: 400rpx;
+  display: block;
+  background: #fafafa;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+}
+
+.controls {
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  border-radius: 10rpx;
+  padding: 25rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.start-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.reset-btn {
+  background: #757575;
+  color: white;
+}
+
+.completion-message {
+  background: #e8f5e8;
+  border-radius: 15rpx;
+  padding: 30rpx;
+  text-align: center;
+  margin-top: 20rpx;
+  border: 2rpx solid #4CAF50;
+}
+
+.completion-text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-bottom: 10rpx;
+}
+
+.completion-details {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+}

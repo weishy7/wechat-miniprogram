@@ -1,44 +1,32 @@
 <view class="container">
   <view class="header">
-    <text class="title">筛查结果汇总</text>
+    <text class="title">基础筛查完成</text>
+    <text class="subtitle">总分: {{totalScore}}/50</text>
   </view>
-  
-  <view class="patient-info">
-    <text class="section-title">患者信息</text>
-    <view class="info-grid">
-      <text>姓名：{{patientInfo.name || '未填写'}}</text>
-      <text>年龄：{{patientInfo.age || '未填写'}}岁</text>
-      <text>性别：{{patientInfo.gender === 'male' ? '男' : patientInfo.gender === 'female' ? '女' : '未填写'}}</text>
-      <text>检查日期：{{patientInfo.date || '未填写'}}</text>
+
+  <view class="completion-section">
+    <view class="completion-icon">
+      <text class="icon">✓</text>
     </view>
+    <text class="completion-text">基础认知筛查已完成</text>
+    <text class="completion-desc">接下来进行连线测试</text>
   </view>
-  
-  <view class="results-section">
-    <text class="section-title">测试结果</text>
+
+  <view class="test-options">
+    <view class="test-option" bindtap="goToTrailMakingA">
+      <text class="option-title">连线测试 A部分</text>
+      <text class="option-desc">数字顺序连接</text>
+      <text class="option-arrow">→</text>
+    </view>
     
-    <view class="result-item" wx:for="{{results}}" wx:key="name">
-      <text class="test-name">{{item.name}}</text>
-      <text class="test-score">{{item.score}}{{item.total ? '/' + item.total : ''}}</text>
-      <text class="test-status {{item.status}}">{{item.statusText}}</text>
+    <view class="test-option" bindtap="goToTrailMakingB">
+      <text class="option-title">连线测试 B部分</text>
+      <text class="option-desc">数字和字母交替连接</text>
+      <text class="option-arrow">→</text>
     </view>
   </view>
-  
-  <view class="summary-section">
-    <text class="section-title">总体评估</text>
-    <view class="risk-level {{riskLevel}}">
-      <text class="risk-title">{{riskTitle}}</text>
-      <text class="risk-desc">{{riskDescription}}</text>
-    </view>
-  </view>
-  
-  <view class="recommendations">
-    <text class="section-title">处理建议</text>
-    <text class="recommendation-text">{{recommendations}}</text>
-  </view>
-  
+
   <view class="actions">
-    <button class="action-btn" bindtap="saveReport">保存报告</button>
-    <button class="action-btn" bindtap="restartTest">重新测试</button>
     <button class="action-btn" bindtap="backToHome">返回首页</button>
   </view>
 </view>

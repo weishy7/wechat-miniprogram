@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="header">
+    <text class="title">直线二等分测试</text>
+    <text class="subtitle">请在每条直线的中点位置点击标记</text>
+  </view>
+
+  <view class="progress" wx:if="{{!showBehaviorSection && !testCompleted}}">
+    <text class="progress-text">直线 {{currentLine + 1}}/{{lines.length}}</text>
+  </view>
+
+  <!-- 直线测试部分 -->
+  <view class="canvas-section" wx:if="{{!showBehaviorSection && !testCompleted}}">
+    <view class="canvas-container">
+      <canvas 
+        canvas-id="lineCanvas" 
+        class="line-canvas"
+        disable-scroll="true"
+        bindtouchstart="onCanvasTap"
+      ></canvas>
+    </view>
+    <text class="canvas-hint">点击您认为的直线中点位置</text>
+  </view>
+
+  <!-- 行为观察部分 -->
+  <view class="behavior-section" wx:if="{{showBehaviorSection && !testCompleted}}">
+    <text class="section-title">行为观察</text>
+    <view class="behavior-options">
+      <view class="behavior-item">
+        <checkbox 
+          checked="{{behaviorObservation.eatOneSide}}" 
+          data-behavior="eatOneSide"
+          bindchange="onBehaviorChange"
+        />
+        <text class="behavior-label">吃饭时只吃桌子上的一侧食物？</text>
+      </view>
+      <view class="behavior-item">
+        <checkbox 
+          checked="{{behaviorObservation.readFromMiddle}}" 
+          data-behavior="readFromMiddle"
+          bindchange="onBehaviorChange"
+        />
+        <text class="behavior-label">阅读时从页面中间开始？</text>
+      </view>
+      <view class="behavior-item">
+        <checkbox 
+          checked="{{behaviorObservation.ignoreBodySide}}" 
+          data-behavior="ignoreBodySide"
+          bindchange="onBehaviorChange"
+        />
+        <text class="behavior-label">梳洗时忽略一侧身体？</text>
+      </view>
+      <view class="behavior-item">
+        <checkbox 
+          checked="{{behaviorObservation.bumpIntoObjects}}" 
+          data-behavior="bumpIntoObjects"
+          bindchange="onBehaviorChange"
+        />
+        <text class="behavior-label">行走时碰撞一侧物体或经常撞伤一侧身体？</text>
+      </view>
+    </view>
+    
+    <button class="complete-btn" bindtap="completeTest">完成测试</button>
+  </view>
+
+  <!-- 测试完成提示 -->
+  <view class="completion-section" wx:if="{{testCompleted}}">
+    <text class="completion-title">测试完成</text>
+    <text class="completion-text">正在进入结果页面...</text>
+  </view>
+</view>

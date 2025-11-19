@@ -5,30 +5,18 @@
     "pages/clock/clock",
     "pages/fluency/fluency",
     "pages/digits/digits",
-    "pages/result/result"
+    "pages/ignore/ignore",
+    "pages/trail-making-test/trail-making-test",
+    "pages/executive-volcano/executive-volcano",
+    "pages/memory-maze/memory-maze",
+    "pages/extended-result/extended-result"
   ],
   "window": {
-    "navigationBarTitleText": "认知筛查",
+    "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#4A90E2",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#f5f5f5"
+    "navigationBarTitleText": "认知筛查",
+    "navigationBarTextStyle": "white"
   },
-  "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#4A90E2", 
-    "backgroundColor": "#ffffff",
-    "list": [
-      {
-        "pagePath": "pages/index/index",
-        "text": "首页"
-      },
-      {
-        "pagePath": "pages/result/result",
-        "text": "结果"
-      }
-    ]
-  },
-  "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents",
-  "style": "v2"
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
 }

@@ -1,40 +1,105 @@
 <view class="container">
-  <view class="progress">
-    <text>进度：3/5</text>
+  <view class="progress-bar">
+    <text class="progress-text">进度：1/5</text>
+    <view class="progress-bg">
+      <view class="progress-fill" style="width: 20%"></view>
+    </view>
   </view>
   
   <view class="test-section">
-    <text class="test-title">语义流畅性测试</text>
-    <text class="instruction">请在一分钟内说出尽可能多的动物名称，不要重复</text>
-    
-    <view class="timer-section">
-      <text class="timer">{{timeLeft}}秒</text>
-      <text class="status">{{isTesting ? '测试中...' : '点击开始'}}</text>
-    </view>
-    
-    <view class="input-section">
-      <input 
-        class="animal-input" 
-        placeholder="输入动物名称后按回车" 
-        bindconfirm="addAnimal"
-        disabled="{{!isTesting}}"
-        value="{{currentAnimal}}"
-        bindinput="onAnimalInput"
-      />
-      <button class="start-btn" bindtap="startTest" disabled="{{isTesting}}">
-        {{isTesting ? '测试中' : '开始测试'}}
+    <!-- 未开始测试界面 -->
+    <view wx:if="{{!testStarted && !testFinished}}" class="start-section">
+      <view class="test-header">
+        <text class="test-title">语义流畅性测试</text>
+        <text class="test-instruction">请在1分钟内尽可能多地列举动物名称</text>
+      </view>
+      
+      <view class="rules">
+        <text class="rules-title">测试规则：</text>
+        <text class="rule-item">• 只能列举真实的动物名称</text>
+        <text class="rule-item">• 神话传说中的动物不计入成绩</text>
+        <text class="rule-item">• 重复列举不计入成绩</text>
+        <text class="rule-item">• 请不要加入形容词或定语</text>
+        <text class="rule-item">• 时间限制：60秒</text>
+        <text class="rule-tip">提示：直接输入"老虎"，不要输入"大老虎"或"小老虎"</text>
+      </view>
+      
+      <button class="start-btn" bindtap="startTest">
+        <text class="btn-text">开始测试</text>
       </button>
     </view>
     
-    <view class="animals-list">
-      <text class="list-title">已说出的动物 ({{animals.length}}个):</text>
-      <view class="animals-container">
-        <text class="animal-item" wx:for="{{animals}}" wx:key="index">{{item}}</text>
+    <!-- 测试进行中界面 -->
+    <view wx:if="{{testStarted && !testFinished}}" class="testing-section">
+      <view class="test-header">
+        <text class="test-title">语义流畅性测试</text>
+        <view class="timer-section">
+          <text class="timer-text">剩余时间：{{timeLeft}}秒</text>
+          <text class="animal-count">已列举：{{animalList.length}}个</text>
+        </view>
       </view>
+      
+      <view class="input-section">
+        <input 
+          class="animal-input" 
+          placeholder="请输入动物名称（不要加形容词）" 
+          value="{{currentAnimal}}"
+          bindinput="onAnimalInput"
+          bindconfirm="addAnimal"
+          focus="{{true}}"
+          placeholder-class="placeholder-style"
+        />
+        <button class="add-btn" bindtap="addAnimal">添加</button>
+      </view>
+      
+      <view class="input-tip">
+        <text class="tip-text">💡 提示：请直接输入动物名称，不要加入"大"、"小"、"黑"、"白"等形容词</text>
+      </view>
+      
+      <view class="animals-list">
+        <scroll-view class="scroll-container" scroll-y>
+          <view class="animals-grid">
+            <view wx:for="{{animalList}}" wx:key="index" class="animal-tag">
+              <text class="animal-text">{{item}}</text>
+              <text class="delete-btn" bindtap="removeAnimal" data-index="{{index}}">×</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+      
+      <button class="finish-btn" bindtap="finishTest">完成测试</button>
     </view>
     
-    <button class="next-btn" bindtap="goToNextTest" disabled="{{!testCompleted}}">
-      下一步：数字广度测试
-    </button>
+    <!-- 测试完成界面 -->
+    <view wx:if="{{testFinished}}" class="result-section">
+      <view class="score-header">
+        <view class="result-icon">
+          <text class="icon">✓</text>
+        </view>
+        <text class="score-title">流畅性测试完成</text>
+        <text class="score-total">成绩: {{animalList.length}} 个动物</text>
+      </view>
+      
+      <view class="completion-message">
+        <text class="message-text">您在一分钟内列举了 {{animalList.length}} 个动物名称</text>
+        <text class="message-subtext" wx:if="{{invalidAnimals.length > 0}}">
+          其中 {{invalidAnimals.length}} 个无效名称已被过滤
+        </text>
+      </view>
+      
+      <view class="animals-summary">
+        <text class="summary-title">列举的动物：</text>
+        <view class="animals-display">
+          <text wx:for="{{animalList}}" wx:key="index" class="animal-result">{{item}}{{index < animalList.length - 1 ? '、' : ''}}</text>
+        </view>
+      </view>
+      
+      <view class="result-actions">
+        <button class="continue-btn" bindtap="goToNextTest">
+          <text class="btn-text">继续数字广度测试</text>
+          <text class="btn-arrow">→</text>
+        </button>
+      </view>
+    </view>
   </view>
 </view>

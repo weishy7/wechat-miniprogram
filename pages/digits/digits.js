@@ -1,265 +1,258 @@
 Page({
   data: {
-    tasks: [
-      // 每个任务包含顺背和倒背使用相同的数字序列
-      { digits: [6, 9, 4], instruction: '请记住这些数字' },
-      { digits: [7, 2, 8, 6], instruction: '请记住这些数字' },
-      { digits: [7, 5, 8, 3, 6], instruction: '请记住这些数字' },
-      { digits: [3, 9, 2, 4, 8, 7], instruction: '请记住这些数字' },
-      { digits: [5, 8, 1, 9, 3, 7, 4], instruction: '请记住这些数字' },
-      { digits: [4, 7, 2, 9, 1, 6, 8, 3], instruction: '请记住这些数字' }
+    // 顺背测试序列
+    forwardSequences: [
+      [3, 7],
+      [4, 2, 8],
+      [5, 9, 1, 6],
+      [7, 2, 8, 3, 5],
+      [4, 1, 9, 6, 2, 8],
+      [3, 8, 2, 7, 5, 1, 4]
     ],
-    currentTaskIndex: 0,
-    currentPhase: 'forward', // 'forward' 或 'backward'
-    currentAttempt: 1, // 当前尝试次数 (1或2)
+    // 倒背测试序列
+    backwardSequences: [
+      [2, 5],
+      [3, 8, 6],
+      [4, 1, 7, 9],
+      [5, 2, 9, 6, 3]
+    ],
+    currentTestType: 'forward', // 从顺背开始
+    currentSequence: 0,
+    currentAttempt: 1,
+    showSequence: false,
+    userInput: "",
     forwardScore: 0,
     backwardScore: 0,
-    userInput: '',
-    showInput: false,
-    showResult: false,
-    showStart: true,
-    isCorrect: false,
-    countdown: 3,
-    countdownTimer: null,
-    correctAnswerDisplay: '',
-    autoNextTimer: null // 自动跳转定时器
+    maxForwardDigits: 0,
+    maxBackwardDigits: 0,
+    isPlaying: false,
+    isInputFocused: false,
+    testCompleted: false,
+    isChecking: false
   },
-  
+
   onLoad: function() {
     console.log('数字广度测试页面加载');
   },
-  
+
   startTest: function() {
     this.setData({
-      showStart: false,
-      showInput: false,
-      showResult: false,
+      currentTestType: 'forward',
+      currentSequence: 0,
       currentAttempt: 1,
-      currentPhase: 'forward'
+      forwardScore: 0,
+      backwardScore: 0,
+      maxForwardDigits: 0,
+      maxBackwardDigits: 0,
+      isPlaying: true,
+      testCompleted: false,
+      userInput: "",
+      isChecking: false
     });
-    this.showCurrentTask();
+    this.showNextSequence();
   },
-  
-  showCurrentTask: function() {
-    const task = this.data.tasks[this.data.currentTaskIndex];
-    this.setData({
-      currentTask: task,
-      showInput: false,
-      showResult: false,
-      userInput: '',
-      countdown: 3
-    });
+
+  showNextSequence: function() {
+    const currentSequences = this.getCurrentSequences();
     
-    // 开始倒计时
-    this.data.countdownTimer = setInterval(() => {
-      const countdown = this.data.countdown - 1;
-      this.setData({ countdown });
-      
-      if (countdown <= 0) {
-        clearInterval(this.data.countdownTimer);
-        this.showInputSection();
-      }
-    }, 1000);
-  },
-  
-  showInputSection: function() {
+    // 确保当前序列索引有效
+    if (this.data.currentSequence >= currentSequences.length) {
+      this.completeCurrentTestType();
+      return;
+    }
+
     this.setData({
-      showInput: true
+      showSequence: true,
+      userInput: "",
+      isInputFocused: false
     });
+
+    // 显示序列2秒后隐藏
+    setTimeout(() => {
+      this.setData({ 
+        showSequence: false,
+        isInputFocused: true
+      });
+    }, 2000);
   },
-  
+
+  getCurrentSequences() {
+    return this.data.currentTestType === 'forward' ? 
+           this.data.forwardSequences : 
+           this.data.backwardSequences;
+  },
+
   onInputChange: function(e) {
-    // 只允许输入数字和空格
-    const value = e.detail.value.replace(/[^\d\s]/g, '');
+    if (this.data.isChecking) return;
+    
+    // 只允许输入数字
+    const value = e.detail.value.replace(/[^\d]/g, '');
     this.setData({ userInput: value });
   },
-  
-  submitAnswer: function() {
-    if (!this.data.userInput.trim()) {
+
+  onSubmit: function() {
+    if (this.data.isChecking) return;
+    
+    if (!this.data.userInput) {
       wx.showToast({
-        title: '请输入答案',
+        title: '请输入数字',
         icon: 'none'
       });
       return;
     }
+
+    this.setData({ isChecking: true });
+
+    // 将输入字符串转换为数字数组
+    const userInputArray = this.data.userInput.split('').map(Number);
+    this.checkAnswer(userInputArray);
+  },
+
+  checkAnswer: function(userInputArray) {
+    const currentSequences = this.getCurrentSequences();
+    const currentSeq = currentSequences[this.data.currentSequence];
     
-    const task = this.data.tasks[this.data.currentTaskIndex];
-    const userAnswer = this.data.userInput.replace(/\s/g, '');
-    let correctAnswer;
-    
-    // 根据当前阶段确定正确答案
-    if (this.data.currentPhase === 'forward') {
-      correctAnswer = task.digits.join('');
+    let isCorrect;
+    if (this.data.currentTestType === 'forward') {
+      // 顺背：按原顺序输入
+      isCorrect = userInputArray.length === currentSeq.length && 
+                 userInputArray.every((num, index) => num === currentSeq[index]);
     } else {
-      // 倒背阶段，正确答案是数字序列的反转
-      correctAnswer = [...task.digits].reverse().join('');
+      // 倒背：按倒序输入
+      const reversedSeq = [...currentSeq].reverse();
+      isCorrect = userInputArray.length === reversedSeq.length && 
+                 userInputArray.every((num, index) => num === reversedSeq[index]);
     }
     
-    const isCorrect = userAnswer === correctAnswer;
-    
-    // 更新分数
     if (isCorrect) {
-      if (this.data.currentPhase === 'forward') {
-        this.setData({ forwardScore: this.data.forwardScore + 1 });
+      // 回答正确
+      if (this.data.currentTestType === 'forward') {
+        this.setData({
+          forwardScore: this.data.forwardScore + 1,
+          maxForwardDigits: Math.max(this.data.maxForwardDigits, currentSeq.length)
+        });
       } else {
-        this.setData({ backwardScore: this.data.backwardScore + 1 });
-      }
-    }
-    
-    // 显示正确答案
-    let correctDisplay;
-    if (this.data.currentPhase === 'forward') {
-      correctDisplay = task.digits.join(' ');
-    } else {
-      correctDisplay = [...task.digits].reverse().join(' ');
-    }
-    
-    this.setData({
-      showInput: false,
-      showResult: true,
-      isCorrect: isCorrect,
-      correctAnswerDisplay: correctDisplay
-    });
-    
-    // 保存当前结果
-    this.savePartialResult();
-    
-    // 根据情况设置自动跳转
-    this.handleAutoNavigation(isCorrect);
-  },
-  
-  handleAutoNavigation: function(isCorrect) {
-    // 清除之前的定时器
-    if (this.data.autoNextTimer) {
-      clearTimeout(this.data.autoNextTimer);
-    }
-    
-    if (this.data.currentPhase === 'forward') {
-      // 顺背阶段
-      if (isCorrect) {
-        // 顺背正确，自动进入倒背测试
-        this.setAutoNextTimer(() => {
-          this.switchToBackwardPhase();
-        });
-      } else if (this.data.currentAttempt >= 2) {
-        // 顺背第二次尝试错误，自动进入忽略测试
-        this.setAutoNextTimer(() => {
-          this.goToNextTest();
+        this.setData({
+          backwardScore: this.data.backwardScore + 1,
+          maxBackwardDigits: Math.max(this.data.maxBackwardDigits, currentSeq.length)
         });
       }
-      // 顺背第一次尝试错误，不设置自动跳转，等待用户手动操作
-    } else {
-      // 倒背阶段，无论对错都自动进入忽略测试
-      this.setAutoNextTimer(() => {
-        this.goToNextTest();
+      
+      this.setData({ 
+        currentAttempt: 1,
+        isChecking: false
       });
-    }
-  },
-  
-  setAutoNextTimer: function(callback) {
-    const autoNextTimer = setTimeout(() => {
-      callback();
-    }, 2000);
-    
-    this.setData({ autoNextTimer });
-  },
-  
-  switchToBackwardPhase: function() {
-    this.setData({
-      currentPhase: 'backward',
-      currentAttempt: 1,
-      showResult: false
-    });
-    this.showCurrentTask();
-  },
-  
-  handleNextAction: function() {
-    if (this.data.currentPhase === 'forward') {
-      if (this.data.isCorrect) {
-        // 顺背正确，切换到倒背阶段
-        this.switchToBackwardPhase();
+      
+      // 检查是否还有下一个序列
+      if (this.data.currentSequence < currentSequences.length - 1) {
+        this.setData({ currentSequence: this.data.currentSequence + 1 });
+        setTimeout(() => this.showNextSequence(), 1000);
       } else {
-        if (this.data.currentAttempt < 2) {
-          // 顺背第一次尝试错误，进行第二次尝试
-          this.setData({
-            showResult: false,
-            currentAttempt: this.data.currentAttempt + 1
-          });
-          this.showCurrentTask(); // 重新显示数字
-        } else {
-          // 顺背第二次尝试错误，进入忽略测试
-          this.goToNextTest();
-        }
+        // 当前测试类型完成
+        this.completeCurrentTestType();
       }
     } else {
-      // 倒背阶段，无论对错都进入忽略测试
-      this.goToNextTest();
-    }
-  },
-  
-  getNextButtonText: function() {
-    if (this.data.currentPhase === 'forward') {
-      if (this.data.isCorrect) {
-        return '进入倒背测试';
+      // 回答错误
+      if (this.data.currentAttempt === 1) {
+        // 第一次尝试失败，给第二次机会
+        this.setData({ 
+          currentAttempt: 2,
+          userInput: "",
+          isChecking: false
+        });
+        
+        // 重新显示序列
+        setTimeout(() => {
+          this.showNextSequence();
+        }, 500);
       } else {
-        if (this.data.currentAttempt < 2) {
-          return '再次尝试';
-        } else {
-          return '进入忽略测试';
-        }
+        // 第二次尝试也失败，当前测试类型结束
+        this.setData({ isChecking: false });
+        this.completeCurrentTestType();
       }
+    }
+  },
+
+  completeCurrentTestType: function() {
+    if (this.data.currentTestType === 'forward') {
+      // 顺背测试完成，开始倒背测试
+      wx.showToast({
+        title: '顺背测试完成，开始倒背测试',
+        icon: 'success',
+        duration: 1500
+      });
+      
+      setTimeout(() => {
+        this.setData({
+          currentTestType: 'backward',
+          currentSequence: 0,
+          currentAttempt: 1,
+          userInput: "",
+          isChecking: false
+        });
+        
+        // 直接显示倒背第一个序列
+        setTimeout(() => {
+          this.showNextSequence();
+        }, 500);
+      }, 1600);
     } else {
-      return '进入忽略测试';
+      // 倒背测试完成，结束整个测试
+      this.endTest();
     }
   },
-  
-  goToNextTest: function() {
-    // 清除自动跳转定时器
-    if (this.data.autoNextTimer) {
-      clearTimeout(this.data.autoNextTimer);
-      this.setData({ autoNextTimer: null });
-    }
-    
-    // 保存最终结果
-    const app = getApp();
-    app.globalData.testResults.digits = {
-      forwardScore: this.data.forwardScore,
-      backwardScore: this.data.backwardScore,
-      totalScore: this.data.forwardScore + this.data.backwardScore,
-      completed: true
-    };
-    
-    console.log('数字广度测试完成:', app.globalData.testResults.digits);
-    
-    // 跳转到忽略测试页面
-    wx.navigateTo({
-      url: '/pages/ignore/ignore' // 假设忽略测试页面的路径是 /pages/ignore/ignore
+
+  endTest: function() {
+    this.setData({ 
+      isPlaying: false,
+      testCompleted: true
     });
+    this.saveResult();
+    
+    // 显示完成提示
+    wx.showToast({
+      title: '数字广度测试完成',
+      icon: 'success',
+      duration: 1500
+    });
+    
+    // 延时跳转到忽略测试
+    setTimeout(() => {
+      wx.redirectTo({
+        url: '/pages/ignore/ignore'
+      });
+    }, 1600);
   },
-  
-  savePartialResult: function() {
-    const app = getApp();
-    app.globalData.testResults.digits = {
+
+  saveResult: function() {
+    const totalScore = this.data.forwardScore + this.data.backwardScore;
+    
+    const testResults = wx.getStorageSync('testResults') || {};
+    testResults.digits = {
+      score: totalScore,
       forwardScore: this.data.forwardScore,
       backwardScore: this.data.backwardScore,
-      totalScore: this.data.forwardScore + this.data.backwardScore,
-      currentTask: this.data.currentTaskIndex + 1,
-      totalTasks: this.data.tasks.length,
-      currentPhase: this.data.currentPhase
+      maxForwardDigits: this.data.maxForwardDigits,
+      maxBackwardDigits: this.data.maxBackwardDigits,
+      totalForward: this.data.forwardSequences.length,
+      totalBackward: this.data.backwardSequences.length,
+      time: new Date().toISOString()
     };
+    
+    wx.setStorageSync('testResults', testResults);
   },
-  
-  onUnload: function() {
-    // 清理定时器
-    if (this.data.countdownTimer) {
-      clearInterval(this.data.countdownTimer);
-    }
-    if (this.data.autoNextTimer) {
-      clearTimeout(this.data.autoNextTimer);
-    }
+
+  // 清空输入
+  clearInput: function() {
+    if (this.data.isChecking) return;
+    this.setData({ userInput: "" });
   },
-  
-  onReady: function() {
-    console.log('数字广度测试页面准备完成');
+
+  onInputFocus: function() {
+    this.setData({ isInputFocused: true });
+  },
+
+  onInputBlur: function() {
+    this.setData({ isInputFocused: false });
   }
-});
+})

@@ -1,4 +1,6 @@
 {
   "usingComponents": {},
-  "navigationBarTitleText": "语义流畅性测试"
+  "navigationBarTitleText": "语义流畅性测试",
+  "navigationBarBackgroundColor": "#4A90E2",
+  "navigationBarTextStyle": "white"
 }
